@@ -114,4 +114,86 @@
     };
     setTimeout(tick, 2400);
   }
+
+  /* ---------- Footer year ---------- */
+  const year = document.getElementById("year");
+  if (year) year.textContent = new Date().getFullYear();
+
+  /* ---------- Copy email ---------- */
+  document.querySelectorAll("[data-copy]").forEach((btn) => {
+    const label = btn.querySelector(".contact-item__copy-text");
+    btn.addEventListener("click", async () => {
+      try {
+        await navigator.clipboard.writeText(btn.dataset.copy);
+        btn.classList.add("is-copied");
+        label.textContent = "Copied!";
+      } catch {
+        label.textContent = "Copy failed";
+      }
+      setTimeout(() => {
+        btn.classList.remove("is-copied");
+        label.textContent = "Copy";
+      }, 2000);
+    });
+  });
+
+  /* ---------- Contact form ----------
+     No server is involved: on submit, the visitor's email app opens with the
+     message pre-filled and addressed to the email below. */
+  const form = document.getElementById("contact-form");
+  const status = document.getElementById("form-status");
+  const TO = "ooiyongwee@gmail.com";
+
+  const messageFor = (input) => {
+    const value = input.value.trim();
+    const label = input.labels[0].textContent.toLowerCase();
+    if (input.required && !value) return `Please enter your ${label}.`;
+    if (input.type === "email" && !input.checkValidity()) return "Please enter a valid email address.";
+    if (input.minLength > 0 && value.length < input.minLength)
+      return `Your message should be at least ${input.minLength} characters.`;
+    return "";
+  };
+
+  const validate = (input) => {
+    if (input.type === "email") input.value = input.value.trim();
+    const msg = messageFor(input);
+    const field = input.closest(".field");
+    field.classList.toggle("is-invalid", Boolean(msg));
+    field.querySelector(".field__error").textContent = msg;
+    input.setAttribute("aria-invalid", String(Boolean(msg)));
+    return !msg;
+  };
+
+  if (form) {
+    const inputs = [...form.querySelectorAll("input, textarea")];
+
+    inputs.forEach((input) => {
+      input.addEventListener("blur", () => input.value && validate(input));
+      input.addEventListener("input", () => {
+        if (input.closest(".field").classList.contains("is-invalid")) validate(input);
+      });
+    });
+
+    form.addEventListener("submit", (e) => {
+      e.preventDefault();
+      status.className = "contact-form__status";
+      status.textContent = "";
+
+      const results = inputs.map(validate);
+      if (results.includes(false)) {
+        inputs[results.indexOf(false)].focus();
+        return;
+      }
+
+      const data = Object.fromEntries(new FormData(form));
+      const body = `${data.message.trim()}\n\n— ${data.name.trim()}\n${data.email}`;
+      window.location.href =
+        `mailto:${TO}?subject=${encodeURIComponent(data.subject.trim())}` +
+        `&body=${encodeURIComponent(body)}`;
+
+      status.classList.add("is-success");
+      status.textContent = "Opening your email app… If nothing happens, email me directly at " + TO + ".";
+      form.reset();
+    });
+  }
 })();
