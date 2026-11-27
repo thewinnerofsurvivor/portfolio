@@ -294,6 +294,52 @@ svg { display: block; }
 }
 .section__sub { margin-top: 1rem; font-size: 1.05rem; color: var(--text-muted); }
 
+/* ---------- Projects ---------- */
+.projects__list { display: grid; gap: clamp(3rem, 7vw, 6rem); }
+
+.project {
+  display: grid; grid-template-columns: 1.1fr 1fr; align-items: center; gap: clamp(2rem, 5vw, 4rem);
+}
+.project--reverse .project__media { order: 2; }
+
+.project__media {
+  position: relative; overflow: hidden;
+  aspect-ratio: 16 / 10; border-radius: 18px;
+  border: 1px solid var(--border); background: var(--bg-elev); box-shadow: var(--shadow);
+}
+.project__media::after {
+  content: ""; position: absolute; inset: 0; border-radius: inherit; pointer-events: none;
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.06);
+}
+.project__media img {
+  width: 100%; height: 100%; object-fit: cover; display: block;
+  transition: transform 0.7s var(--ease);
+}
+.project:hover .project__media img { transform: scale(1.04); }
+
+.project__label {
+  font-family: var(--font-mono); font-size: 0.78rem; font-weight: 500;
+  color: var(--accent); text-transform: uppercase; letter-spacing: 0.1em; margin-bottom: 0.6rem;
+}
+.project__title {
+  font-size: clamp(1.4rem, 2.6vw, 1.85rem); font-weight: 800;
+  line-height: 1.2; letter-spacing: -0.02em; margin-bottom: 1rem;
+}
+.project__desc { color: var(--text-muted); font-size: 1.02rem; margin-bottom: 1.25rem; }
+
+.project__points { display: grid; gap: 0.6rem; margin-bottom: 1.5rem; }
+.project__points li {
+  position: relative; padding-left: 1.6rem;
+  font-size: 0.95rem; color: var(--text-muted);
+}
+.project__points li::before {
+  content: ""; position: absolute; left: 0; top: 0.5em;
+  width: 0.85rem; height: 0.5rem;
+  border-left: 2px solid var(--accent); border-bottom: 2px solid var(--accent);
+  transform: rotate(-45deg) translateY(-25%);
+}
+.project__points strong { color: var(--text); font-weight: 600; }
+
 /* ---------- Skills ---------- */
 .skills { background: color-mix(in srgb, var(--bg-elev) 55%, var(--bg)); border-block: 1px solid var(--border); }
 
@@ -360,6 +406,9 @@ svg { display: block; }
   .hero__cta, .hero__socials { justify-content: center; }
   .hero__visual { max-width: 520px; margin-inline: auto; width: 100%; }
   .hero__scroll { display: none; }
+
+  .project { grid-template-columns: 1fr; }
+  .project--reverse .project__media { order: 0; }
 }
 
 @media (max-width: 760px) {

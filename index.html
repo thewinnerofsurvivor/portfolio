@@ -139,18 +139,85 @@
         </div>
       </div>
 
-      <a href="#skills" class="hero__scroll" aria-label="Scroll to Skills section">
+      <a href="#projects" class="hero__scroll" aria-label="Scroll to Projects section">
         <span class="hero__scroll-mouse"></span>
         <span class="hero__scroll-text">Scroll</span>
       </a>
     </section>
 
+    <!-- ========== Projects ========== -->
+    <section class="section projects" id="projects">
+      <div class="container">
+        <header class="section__head reveal">
+          <p class="section__eyebrow"><span>01</span> Projects</p>
+          <h2 class="section__title">Selected work</h2>
+          <p class="section__sub">
+            Full-stack applications I've designed and built, from automating business
+            operations to helping investors make data-driven decisions.
+          </p>
+        </header>
+
+        <div class="projects__list">
+          <!-- Project: Stock Screener -->
+          <article class="project reveal">
+            <!-- Replace with a screenshot, e.g. images/projects/stock-screener.png -->
+            <figure class="project__media">
+              <img src="images/projects/stock-screener.svg" alt="Stock Screener web application (placeholder image)" width="800" height="500" loading="lazy" />
+            </figure>
+
+            <div class="project__body">
+              <p class="project__label">Full-stack · AI integration</p>
+              <h3 class="project__title">Stock Screener Web Application</h3>
+              <p class="project__desc">
+                A full-stack stock screening platform that helps users find investment
+                opportunities using objective financial metrics such as market capitalisation
+                and dividend yield, then adds AI-generated context for the companies they shortlist.
+              </p>
+              <ul class="project__points">
+                <li>Built with <strong>React</strong> on the front end and a <strong>Node.js / Express</strong> API backed by <strong>MySQL</strong>.</li>
+                <li>Integrated <strong>Yahoo Finance</strong> data ingestion with automated database updates for prices, market cap, dividend history and financial statements.</li>
+                <li>Implemented <strong>AI-powered recommendations</strong> that analyse shortlisted companies using recent news, growth outlook and investment rationale.</li>
+              </ul>
+              <ul class="tags" aria-label="Technologies used">
+                <li>React</li><li>Node.js</li><li>Express</li><li>MySQL</li><li>AI / LLM</li>
+              </ul>
+            </div>
+          </article>
+
+          <!-- Project: Meod Farms -->
+          <article class="project project--reverse reveal">
+            <!-- Replace with a screenshot, e.g. images/projects/meod-farms.png -->
+            <figure class="project__media">
+              <img src="images/projects/meod-farms.svg" alt="Meod Farms order-to-fulfilment web application (placeholder image)" width="800" height="500" loading="lazy" />
+            </figure>
+
+            <div class="project__body">
+              <p class="project__label">Team project · Business automation</p>
+              <h3 class="project__title">Meod Farms Order-to-Fulfilment Web Application</h3>
+              <p class="project__desc">
+                A scalable web application for Meod Farms that tracks customer orders from
+                placement through to fulfilment, pulling information from an external database
+                to improve day-to-day operational efficiency.
+              </p>
+              <ul class="project__points">
+                <li>Developed with <strong>Python</strong>, <strong>Jinja2</strong> templating and <strong>HTML</strong>.</li>
+                <li>Integrated <strong>payment APIs</strong> and <strong>inventory systems</strong> to automate workflows and reduce manual intervention.</li>
+                <li>Collaborated in a cross-functional team, resolving conflicts and integrating each member's components into one final solution.</li>
+              </ul>
+              <ul class="tags" aria-label="Technologies used">
+                <li>Python</li><li>Jinja2</li><li>HTML</li><li>Payment APIs</li><li>Teamwork</li>
+              </ul>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
 
     <!-- ========== Skills ========== -->
     <section class="section skills" id="skills">
       <div class="container">
         <header class="section__head section__head--center reveal">
-          <p class="section__eyebrow"><span>01</span> Skills</p>
+          <p class="section__eyebrow"><span>02</span> Skills</p>
           <h2 class="section__title">The toolkit I use to design, build and ship</h2>
           <p class="section__sub">
             A snapshot of the languages, frameworks and practices I work with — grouped by where they fit in a project.
