@@ -1,1 +1,146 @@
+<!DOCTYPE html>
+<html lang="en" class="no-js">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Ooi Yong Wee — Web developer portfolio. Projects, skills and contact." />
+  <title>Ooi Yong Wee | Portfolio</title>
 
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/styles.css" />
+  <script>
+    // Apply theme before first paint to avoid a flash; mark JS as available.
+    (function () {
+      var t = localStorage.getItem("theme") ||
+        (matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
+      document.documentElement.dataset.theme = t;
+      document.documentElement.classList.remove("no-js");
+    })();
+  </script>
+</head>
+<body>
+  <!-- ========== Navigation ========== -->
+  <header class="nav" id="nav">
+    <div class="container nav__inner">
+      <a href="#home" class="nav__logo" aria-label="Ooi Yong Wee — home">
+        <span class="nav__logo-mark">OYW</span>
+      </a>
+
+      <nav class="nav__menu" id="nav-menu" aria-label="Primary">
+        <ul class="nav__list">
+          <li><a href="#home" class="nav__link is-active">Home</a></li>
+          <li><a href="#about" class="nav__link">About</a></li>
+          <li><a href="#projects" class="nav__link">Projects</a></li>
+          <li><a href="#skills" class="nav__link">Skills</a></li>
+          <li><a href="#contact" class="nav__link">Contact</a></li>
+        </ul>
+      </nav>
+
+      <div class="nav__actions">
+        <button class="icon-btn" id="theme-toggle" aria-label="Toggle dark mode">
+          <svg class="icon-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/></svg>
+          <svg class="icon-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+        </button>
+        <button class="icon-btn nav__toggle" id="nav-toggle" aria-label="Open menu" aria-expanded="false" aria-controls="nav-menu">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- ========== Hero ========== -->
+    <section class="hero" id="home">
+      <div class="hero__bg" aria-hidden="true">
+        <div class="hero__grid"></div>
+        <div class="hero__glow hero__glow--1"></div>
+        <div class="hero__glow hero__glow--2"></div>
+      </div>
+
+      <div class="container hero__inner">
+        <div class="hero__content">
+          <p class="hero__status reveal">
+            <span class="hero__status-dot"></span>
+            Available for opportunities
+          </p>
+
+          <p class="hero__greeting reveal">Hi, I'm</p>
+          <h1 class="hero__name reveal">Ooi Yong Wee</h1>
+
+          <h2 class="hero__role reveal">
+            <span class="hero__role-static">I build</span>
+            <span class="hero__role-typed" id="typed" aria-live="polite">modern web experiences</span><span class="hero__cursor" aria-hidden="true"></span>
+          </h2>
+
+          <p class="hero__intro reveal">
+            A web developer who turns ideas into fast, accessible and thoughtfully
+            designed websites and applications — with clean code from front to back.
+          </p>
+
+          <div class="hero__cta reveal">
+            <a href="#projects" class="btn btn--primary">
+              View my work
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 5l7 7-7 7"/></svg>
+            </a>
+            <a href="#contact" class="btn btn--ghost">Get in touch</a>
+          </div>
+
+          <ul class="hero__socials reveal" aria-label="Social links">
+            <li>
+              <a href="https://github.com/" target="_blank" rel="noopener" aria-label="GitHub">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"/></svg>
+              </a>
+            </li>
+            <li>
+              <a href="https://www.linkedin.com/" target="_blank" rel="noopener" aria-label="LinkedIn">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-4 0v7h-4v-7a6 6 0 0 1 6-6zM2 9h4v12H2zM4 2a2 2 0 1 1 0 4 2 2 0 0 1 0-4z"/></svg>
+              </a>
+            </li>
+            <li>
+              <a href="#contact" aria-label="Email">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-10 6L2 7"/></svg>
+              </a>
+            </li>
+          </ul>
+        </div>
+
+        <div class="hero__visual reveal" aria-hidden="true">
+          <div class="code-card">
+            <div class="code-card__bar">
+              <span></span><span></span><span></span>
+              <p class="code-card__file">developer.js</p>
+            </div>
+<pre class="code-card__body"><code><span class="tk-k">const</span> <span class="tk-v">developer</span> = {
+  <span class="tk-p">name</span>: <span class="tk-s">'Ooi Yong Wee'</span>,
+  <span class="tk-p">role</span>: <span class="tk-s">'Web Developer'</span>,
+  <span class="tk-p">stack</span>: [<span class="tk-s">'HTML'</span>, <span class="tk-s">'CSS'</span>, <span class="tk-s">'JavaScript'</span>],
+  <span class="tk-p">focus</span>: <span class="tk-s">'clean, accessible UI'</span>,
+  <span class="tk-p">coffee</span>: <span class="tk-n">Infinity</span>,
+  <span class="tk-f">build</span>(<span class="tk-v">idea</span>) {
+    <span class="tk-k">return</span> <span class="tk-v">idea</span>.<span class="tk-f">ship</span>();
+  }
+};</code></pre>
+          </div>
+          <div class="hero__badge hero__badge--1">
+            <strong>Responsive</strong><span>by default</span>
+          </div>
+          <div class="hero__badge hero__badge--2">
+            <strong>A11y</strong><span>first</span>
+          </div>
+        </div>
+      </div>
+
+      <a href="#about" class="hero__scroll" aria-label="Scroll to About section">
+        <span class="hero__scroll-mouse"></span>
+        <span class="hero__scroll-text">Scroll</span>
+      </a>
+    </section>
+
+    <!-- Upcoming sections: About, Projects, Skills, Contact -->
+  </main>
+
+  <script src="js/main.js"></script>
+</body>
+</html>
