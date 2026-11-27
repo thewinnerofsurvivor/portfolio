@@ -64,8 +64,21 @@
     },
     { threshold: 0.1 }
   );
-  reveals.forEach((el, i) => {
-    el.style.transitionDelay = `${Math.min(i * 90, 600)}ms`;
+  // Stagger within each section, then hand control back to the element's own
+  // transitions (e.g. card hover effects) once the reveal has finished.
+  const counters = new Map();
+  reveals.forEach((el) => {
+    const group = el.closest("section") || document.body;
+    const i = counters.get(group) || 0;
+    counters.set(group, i + 1);
+    el.style.transitionDelay = `${Math.min(i * 90, 540)}ms`;
+
+    el.addEventListener("transitionend", function done(e) {
+      if (e.target !== el || e.propertyName !== "opacity") return;
+      el.classList.remove("reveal", "is-visible");
+      el.style.transitionDelay = "";
+      el.removeEventListener("transitionend", done);
+    });
     revealer.observe(el);
   });
 

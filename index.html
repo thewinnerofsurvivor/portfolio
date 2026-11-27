@@ -31,7 +31,6 @@
       <nav class="nav__menu" id="nav-menu" aria-label="Primary">
         <ul class="nav__list">
           <li><a href="#home" class="nav__link is-active">Home</a></li>
-          <li><a href="#about" class="nav__link">About</a></li>
           <li><a href="#projects" class="nav__link">Projects</a></li>
           <li><a href="#skills" class="nav__link">Skills</a></li>
           <li><a href="#contact" class="nav__link">Contact</a></li>
@@ -74,10 +73,18 @@
             <span class="hero__role-typed" id="typed" aria-live="polite">modern web experiences</span><span class="hero__cursor" aria-hidden="true"></span>
           </h2>
 
-          <p class="hero__intro reveal">
-            A web developer who turns ideas into fast, accessible and thoughtfully
-            designed websites and applications — with clean code from front to back.
-          </p>
+          <div class="hero__intro reveal">
+            <p>
+              I'm a web developer who turns ideas into fast, accessible and thoughtfully
+              designed websites and applications, from the first layout sketch to a
+              polished product that people enjoy using.
+            </p>
+            <p>
+              I care about semantic markup, responsive layouts that feel natural on any
+              screen, and clean, maintainable code. I'm always learning new tools and
+              techniques so I can contribute across the full stack.
+            </p>
+          </div>
 
           <div class="hero__cta reveal">
             <a href="#projects" class="btn btn--primary">
@@ -132,13 +139,136 @@
         </div>
       </div>
 
-      <a href="#about" class="hero__scroll" aria-label="Scroll to About section">
+      <a href="#skills" class="hero__scroll" aria-label="Scroll to Skills section">
         <span class="hero__scroll-mouse"></span>
         <span class="hero__scroll-text">Scroll</span>
       </a>
     </section>
 
-    <!-- Upcoming sections: About, Projects, Skills, Contact -->
+
+    <!-- ========== Skills ========== -->
+    <section class="section skills" id="skills">
+      <div class="container">
+        <header class="section__head section__head--center reveal">
+          <p class="section__eyebrow"><span>01</span> Skills</p>
+          <h2 class="section__title">The toolkit I use to design, build and ship</h2>
+          <p class="section__sub">
+            A snapshot of the languages, frameworks and practices I work with — grouped by where they fit in a project.
+          </p>
+        </header>
+
+        <div class="skills__grid">
+          <!-- Front-end -->
+          <article class="skill-card reveal">
+            <div class="skill-card__head">
+              <span class="skill-card__icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8M12 17v4"/></svg>
+              </span>
+              <div>
+                <h3 class="skill-card__title">Front-end Development</h3>
+                <p class="skill-card__meta">Interfaces &amp; interaction</p>
+              </div>
+            </div>
+            <p class="skill-card__desc">Building responsive, accessible interfaces with semantic markup and modern CSS.</p>
+            <ul class="tags">
+              <li>HTML5</li><li>CSS3</li><li>JavaScript (ES6+)</li><li>Responsive Design</li>
+              <li>Flexbox &amp; Grid</li><li>Bootstrap</li><li>DOM Manipulation</li>
+            </ul>
+          </article>
+
+          <!-- Back-end -->
+          <article class="skill-card reveal">
+            <div class="skill-card__head">
+              <span class="skill-card__icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24"><rect x="2" y="3" width="20" height="7" rx="2"/><rect x="2" y="14" width="20" height="7" rx="2"/><path d="M6 6.5h.01M6 17.5h.01"/></svg>
+              </span>
+              <div>
+                <h3 class="skill-card__title">Back-end Development</h3>
+                <p class="skill-card__meta">Server-side logic &amp; APIs</p>
+              </div>
+            </div>
+            <p class="skill-card__desc">Handling forms, sessions and data on the server, and connecting front-ends to APIs.</p>
+            <ul class="tags">
+              <li>PHP</li><li>Node.js</li><li>REST APIs</li><li>JSON</li>
+              <li>Form Validation</li><li>Authentication</li>
+            </ul>
+          </article>
+
+          <!-- Databases -->
+          <article class="skill-card reveal">
+            <div class="skill-card__head">
+              <span class="skill-card__icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24"><ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M3 5v14c0 1.66 4 3 9 3s9-1.34 9-3V5"/><path d="M3 12c0 1.66 4 3 9 3s9-1.34 9-3"/></svg>
+              </span>
+              <div>
+                <h3 class="skill-card__title">Databases</h3>
+                <p class="skill-card__meta">Storing &amp; querying data</p>
+              </div>
+            </div>
+            <p class="skill-card__desc">Designing relational schemas and writing efficient queries to power dynamic sites.</p>
+            <ul class="tags">
+              <li>MySQL</li><li>SQL</li><li>Database Design</li><li>CRUD Operations</li><li>phpMyAdmin</li>
+            </ul>
+          </article>
+
+          <!-- Tools -->
+          <article class="skill-card reveal">
+            <div class="skill-card__head">
+              <span class="skill-card__icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/></svg>
+              </span>
+              <div>
+                <h3 class="skill-card__title">Tools &amp; Workflow</h3>
+                <p class="skill-card__meta">How I get things shipped</p>
+              </div>
+            </div>
+            <p class="skill-card__desc">A modern workflow for writing, versioning, debugging and deploying code.</p>
+            <ul class="tags">
+              <li>Git</li><li>GitHub</li><li>VS Code</li><li>Chrome DevTools</li>
+              <li>npm</li><li>Command Line</li><li>XAMPP</li>
+            </ul>
+          </article>
+
+          <!-- Design -->
+          <article class="skill-card reveal">
+            <div class="skill-card__head">
+              <span class="skill-card__icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24"><path d="M12 22a10 10 0 1 1 10-10c0 2.5-2 3-3.5 3H16a2 2 0 0 0-1.5 3.3A2 2 0 0 1 12 22z"/><circle cx="7.5" cy="10.5" r="1"/><circle cx="12" cy="7" r="1"/><circle cx="16.5" cy="10.5" r="1"/></svg>
+              </span>
+              <div>
+                <h3 class="skill-card__title">UI / UX Design</h3>
+                <p class="skill-card__meta">Look, feel &amp; usability</p>
+              </div>
+            </div>
+            <p class="skill-card__desc">Turning requirements into clear layouts, consistent visual systems and intuitive flows.</p>
+            <ul class="tags">
+              <li>Figma</li><li>Wireframing</li><li>Prototyping</li><li>Typography</li>
+              <li>Colour Theory</li><li>Web Accessibility (WCAG)</li>
+            </ul>
+          </article>
+
+          <!-- Professional -->
+          <article class="skill-card reveal">
+            <div class="skill-card__head">
+              <span class="skill-card__icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+              </span>
+              <div>
+                <h3 class="skill-card__title">Professional Skills</h3>
+                <p class="skill-card__meta">Working well with others</p>
+              </div>
+            </div>
+            <p class="skill-card__desc">The habits that make projects run smoothly, on my own or as part of a team.</p>
+            <ul class="tags">
+              <li>Problem Solving</li><li>Teamwork</li><li>Communication</li>
+              <li>Time Management</li><li>Attention to Detail</li><li>Continuous Learning</li>
+            </ul>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Upcoming sections: Projects, Contact -->
   </main>
 
   <script src="js/main.js"></script>
