@@ -17,9 +17,13 @@
   const navToggle = document.getElementById("nav-toggle");
   const navMenu = document.getElementById("nav-menu");
 
-  const onScroll = () => nav.classList.toggle("is-scrolled", window.scrollY > 10);
-  onScroll();
-  window.addEventListener("scroll", onScroll, { passive: true });
+  const scrollSentinel = document.querySelector(".hero__scroll-sentinel");
+  if (scrollSentinel) {
+    const navObserver = new IntersectionObserver(([entry]) => {
+      nav.classList.toggle("is-scrolled", !entry.isIntersecting);
+    });
+    navObserver.observe(scrollSentinel);
+  }
 
   const setMenu = (open) => {
     navMenu.classList.toggle("is-open", open);

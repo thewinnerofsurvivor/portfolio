@@ -143,6 +143,7 @@ svg { display: block; }
   padding: calc(var(--nav-h) + 2rem) 0 6rem;
 }
 
+.hero__scroll-sentinel { position: absolute; top: 10px; left: 0; width: 1px; height: 1px; }
 .hero__bg { position: absolute; inset: 0; z-index: -1; }
 .hero__grid {
   position: absolute; inset: 0;
