@@ -18,7 +18,7 @@
   </script>
 </head>
 <body>
-  <!-- ========== Navigation ========== -->
+  <!-- ========== Site header & navigation ========== -->
   <header class="nav" id="nav">
     <div class="container nav__inner">
       <a href="#home" class="nav__logo" aria-label="Ooi Yong Wee — home">
@@ -48,7 +48,7 @@
 
   <main>
     <!-- ========== Hero ========== -->
-    <section class="hero" id="home">
+    <section class="hero" id="home" aria-labelledby="home-title">
       <span class="hero__scroll-sentinel" aria-hidden="true"></span>
       <div class="hero__bg" aria-hidden="true">
         <div class="hero__grid"></div>
@@ -64,12 +64,12 @@
           </p>
 
           <p class="hero__greeting reveal">Hi, I'm</p>
-          <h1 class="hero__name reveal">Ooi Yong Wee</h1>
+          <h1 class="hero__name reveal" id="home-title">Ooi Yong Wee</h1>
 
-          <h2 class="hero__role reveal">
+          <p class="hero__role reveal">
             <span class="hero__role-static">I build</span>
             <span class="hero__role-typed" id="typed" aria-live="polite">modern web experiences</span><span class="hero__cursor" aria-hidden="true"></span>
-          </h2>
+          </p>
 
           <div class="hero__intro reveal">
             <p>
@@ -144,11 +144,11 @@
     </section>
 
     <!-- ========== Projects ========== -->
-    <section class="section projects" id="projects">
+    <section class="section projects" id="projects" aria-labelledby="projects-title">
       <div class="container">
         <header class="section__head reveal">
           <p class="section__eyebrow"><span>01</span> Projects</p>
-          <h2 class="section__title">Selected work</h2>
+          <h2 class="section__title" id="projects-title">Selected work</h2>
           <p class="section__sub">
             Full-stack applications I've designed and built, from automating business
             operations to helping investors make data-driven decisions.
@@ -212,11 +212,11 @@
     </section>
 
     <!-- ========== Skills ========== -->
-    <section class="section skills" id="skills">
+    <section class="section skills" id="skills" aria-labelledby="skills-title">
       <div class="container">
         <header class="section__head section__head--center reveal">
           <p class="section__eyebrow"><span>02</span> Skills</p>
-          <h2 class="section__title">The toolkit I use to design, build and ship</h2>
+          <h2 class="section__title" id="skills-title">The toolkit I use to design, build and ship</h2>
           <p class="section__sub">
             A snapshot of the languages, frameworks and practices I work with — grouped by where they fit in a project.
           </p>
@@ -334,12 +334,12 @@
     </section>
 
     <!-- ========== Contact ========== -->
-    <section class="section contact" id="contact">
+    <section class="section contact" id="contact" aria-labelledby="contact-title">
       <div class="container contact__grid">
         <div class="contact__info">
           <header class="section__head reveal">
             <p class="section__eyebrow"><span>03</span> Contact</p>
-            <h2 class="section__title">Let's build something together</h2>
+            <h2 class="section__title" id="contact-title">Let's build something together</h2>
             <p class="section__sub">
               Have an opportunity, a project idea or just want to connect? Send me a message
               or reach out directly. I'll get back to you as soon as I can.
@@ -423,11 +423,13 @@
   <footer class="footer">
     <div class="container footer__inner">
       <p class="footer__copy">&copy; <span id="year">2026</span> Ooi Yong Wee. All rights reserved.</p>
-      <ul class="footer__links">
-        <li><a href="#projects">Projects</a></li>
-        <li><a href="#skills">Skills</a></li>
-        <li><a href="#contact">Contact</a></li>
-      </ul>
+      <nav aria-label="Footer">
+        <ul class="footer__links">
+          <li><a href="#projects">Projects</a></li>
+          <li><a href="#skills">Skills</a></li>
+          <li><a href="#contact">Contact</a></li>
+        </ul>
+      </nav>
       <a href="#home" class="footer__top" aria-label="Back to top">
         <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7"/></svg>
       </a>
