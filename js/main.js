@@ -5,11 +5,24 @@
   /* ---------- Theme toggle (persists, respects OS preference) ---------- */
   // Initial theme is applied by the inline script in <head>.
   const themeToggle = document.getElementById("theme-toggle");
+  const themeMeta = document.querySelector('meta[name="theme-color"]');
+
+  const applyTheme = (theme) => {
+    root.dataset.theme = theme;
+    themeToggle.setAttribute("aria-pressed", String(theme === "dark")); // announces on/off
+    if (themeMeta) themeMeta.content = theme === "dark" ? "#0b0f1a" : "#f7f8fb";
+  };
+  applyTheme(root.dataset.theme);
 
   themeToggle.addEventListener("click", () => {
     const next = root.dataset.theme === "dark" ? "light" : "dark";
-    root.dataset.theme = next;
+    applyTheme(next);
     localStorage.setItem("theme", next);
+  });
+
+  // Follow live OS theme changes until the visitor picks a theme themselves.
+  window.matchMedia("(prefers-color-scheme: dark)").addEventListener("change", (e) => {
+    if (!localStorage.getItem("theme")) applyTheme(e.matches ? "dark" : "light");
   });
 
   /* ---------- Nav: scrolled state + mobile menu ---------- */
