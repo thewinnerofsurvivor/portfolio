@@ -54,6 +54,7 @@ body {
   color: var(--text);
   line-height: 1.6;
   -webkit-font-smoothing: antialiased;
+  overflow-x: clip; /* guard against stray horizontal scroll on small screens */
   transition: background-color 0.3s, color 0.3s;
 }
 
@@ -129,7 +130,7 @@ svg { display: block; }
 }
 
 .nav__actions { display: flex; gap: 0.5rem; }
-.nav__toggle { display: none; flex-direction: column; gap: 4px; }
+.nav__toggle { display: none; flex-direction: column; align-items: center; justify-content: center; gap: 4px; }
 .nav__toggle span { display: block; width: 16px; height: 2px; background: currentColor; border-radius: 2px; transition: transform 0.3s var(--ease), opacity 0.2s; }
 .nav__toggle[aria-expanded="true"] span:nth-child(1) { transform: translateY(6px) rotate(45deg); }
 .nav__toggle[aria-expanded="true"] span:nth-child(2) { opacity: 0; }
@@ -491,6 +492,7 @@ svg { display: block; }
   .hero__cta, .hero__socials { justify-content: center; }
   .hero__visual { max-width: 520px; margin-inline: auto; width: 100%; }
   .hero__scroll { display: none; }
+  .hero { padding-bottom: 4rem; }
 
   .project { grid-template-columns: 1fr; }
   .project--reverse .project__media { order: 0; }
@@ -499,10 +501,15 @@ svg { display: block; }
 }
 
 @media (max-width: 760px) {
+  /* Hamburger menu: dropdown panel under the fixed header */
+  .icon-btn { width: 44px; height: 44px; } /* comfortable touch target */
   .nav__toggle { display: flex; }
   .nav__menu {
     position: fixed; top: var(--nav-h); left: 0; right: 0;
+    max-height: calc(100vh - var(--nav-h)); max-height: calc(100dvh - var(--nav-h));
+    overflow-y: auto; overscroll-behavior: contain;
     background: var(--bg-elev); border-bottom: 1px solid var(--border);
+    box-shadow: var(--shadow);
     padding: 0.75rem 1.25rem 1.25rem;
     opacity: 0; visibility: hidden; transform: translateY(-8px);
     transition: opacity 0.25s, transform 0.25s var(--ease), visibility 0.25s;
@@ -510,8 +517,20 @@ svg { display: block; }
   .nav__menu.is-open { opacity: 1; visibility: visible; transform: none; }
   .nav__list { flex-direction: column; }
   .nav__link { padding: 0.8rem 0.5rem; font-size: 1rem; }
+  .nav__link.is-active { color: var(--accent); }
   .nav__link.is-active::after { display: none; }
   .nav.menu-open { background: var(--bg-elev); border-bottom-color: var(--border); }
+
+  /* Without JS the toggle can't work, so show the links inline instead */
+  .no-js .nav__actions { display: none; } /* theme + menu toggles both need JS */
+  .no-js .nav__list li:first-child { display: none; } /* the logo already links home */
+  .no-js .nav__menu {
+    position: static; max-height: none; overflow: visible;
+    opacity: 1; visibility: visible; transform: none;
+    padding: 0; background: none; border: 0; box-shadow: none;
+  }
+  .no-js .nav__list { flex-direction: row; }
+  .no-js .nav__link { padding: 0.5rem 0.4rem; font-size: 0.88rem; }
 
   .code-card__body { font-size: 0.8rem; }
   .hero__badge--1 { right: 0.5rem; }
@@ -519,7 +538,22 @@ svg { display: block; }
   .skill-card { padding: 1.4rem; }
 
   .form-row { grid-template-columns: 1fr; gap: 0; }
+  /* 16px+ stops iOS Safari from zooming the page when a field is focused */
+  .field input, .field textarea { font-size: 1rem; }
   .footer__inner { flex-direction: column; text-align: center; }
+}
+
+@media (max-width: 480px) {
+  /* Typed phrases can wrap to two lines here; reserve the space so content doesn't jump */
+  .hero__role { min-height: 3.2em; }
+  .hero__cta .btn { flex: 1 1 auto; justify-content: center; }
+
+  .code-card__body { font-size: 0.72rem; padding: 1.1rem 1.15rem 1.25rem; }
+  .hero__badge { padding: 0.55rem 0.8rem; }
+
+  .contact-item { gap: 0.75rem; padding: 0.85rem 0.9rem; }
+  .contact-item__icon { width: 38px; height: 38px; border-radius: 10px; }
+  .contact-item__value { font-size: 0.95rem; }
 }
 
 @media (prefers-reduced-motion: reduce) {

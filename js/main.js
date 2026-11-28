@@ -31,9 +31,26 @@
     navToggle.setAttribute("aria-expanded", String(open));
     navToggle.setAttribute("aria-label", open ? "Close menu" : "Open menu");
   };
-  navToggle.addEventListener("click", () => setMenu(!navMenu.classList.contains("is-open")));
+  const isOpen = () => navMenu.classList.contains("is-open");
+
+  navToggle.addEventListener("click", () => setMenu(!isOpen()));
   navMenu.querySelectorAll("a").forEach((a) => a.addEventListener("click", () => setMenu(false)));
-  document.addEventListener("keydown", (e) => e.key === "Escape" && setMenu(false));
+
+  // Close on Escape, returning focus to the toggle so keyboard users aren't lost.
+  document.addEventListener("keydown", (e) => {
+    if (e.key !== "Escape" || !isOpen()) return;
+    setMenu(false);
+    navToggle.focus();
+  });
+
+  // Close when tapping/clicking anywhere outside the header.
+  document.addEventListener("click", (e) => {
+    if (isOpen() && !nav.contains(e.target)) setMenu(false);
+  });
+
+  // Reset the menu if the viewport grows past the mobile breakpoint (e.g. rotation).
+  const mobileQuery = window.matchMedia("(max-width: 760px)");
+  mobileQuery.addEventListener("change", (e) => !e.matches && setMenu(false));
 
   /* ---------- Active nav link on scroll ---------- */
   const links = [...document.querySelectorAll(".nav__link")];
