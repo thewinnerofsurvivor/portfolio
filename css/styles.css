@@ -342,6 +342,52 @@ svg { display: block; }
 }
 .project__points strong { color: var(--text); font-weight: 600; }
 
+/* ---------- Screenshot carousel ---------- */
+.carousel.project__media { aspect-ratio: auto; display: flex; flex-direction: column; }
+
+/* Native horizontal scroll + snapping: swipe works on touch even without JS */
+.carousel__track {
+  display: flex; overflow-x: auto; overscroll-behavior-x: contain;
+  scroll-snap-type: x mandatory; scrollbar-width: none;
+}
+.carousel__track::-webkit-scrollbar { display: none; }
+.no-js .carousel__track { scrollbar-width: thin; }
+
+.carousel__slide { flex: 0 0 100%; min-width: 0; scroll-snap-align: start; scroll-snap-stop: always; }
+.carousel__frame { overflow: hidden; border-bottom: 1px solid var(--border); background: #fff; }
+.carousel.project__media img {
+  height: auto; aspect-ratio: 827 / 437; /* screenshots are ~1.9:1 */
+  object-fit: cover; object-position: top;
+}
+.carousel__caption {
+  padding: 0.75rem 1rem 0;
+  font-size: 0.85rem; font-weight: 500; color: var(--text-muted);
+  white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+}
+
+.carousel__controls {
+  display: flex; align-items: center; justify-content: space-between; gap: 0.5rem;
+  padding: 0.5rem 0.75rem 0.75rem;
+}
+.no-js .carousel__controls { display: none; }
+.no-js .carousel__caption { padding-bottom: 0.85rem; }
+
+.carousel__dots { display: flex; }
+.carousel__dot { width: 24px; height: 24px; display: grid; place-items: center; border-radius: 6px; }
+.carousel__dot::before {
+  content: ""; width: 8px; height: 8px; border-radius: 999px;
+  background: var(--border); transition: width 0.3s var(--ease), background-color 0.3s;
+}
+.carousel__dot:hover::before { background: var(--text-muted); }
+.carousel__dot[aria-current="true"]::before { width: 20px; background: var(--accent); }
+
+.carousel__buttons { display: flex; gap: 0.4rem; }
+.carousel__btn.icon-btn { width: 36px; height: 36px; border-radius: 9px; }
+.carousel__btn svg { width: 16px; height: 16px; }
+.carousel__btn .icon-play { display: none; }
+.carousel__btn.is-paused .icon-play { display: block; }
+.carousel__btn.is-paused .icon-pause { display: none; }
+
 /* ---------- Skills ---------- */
 .skills { background: color-mix(in srgb, var(--bg-elev) 55%, var(--bg)); border-block: 1px solid var(--border); }
 

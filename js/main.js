@@ -136,6 +136,111 @@
     setTimeout(tick, 2400);
   }
 
+  /* ---------- Screenshot carousels ----------
+     The track is a native scroll-snap container, so swiping works on its own.
+     This adds dots, arrows and autoplay (paused on hover/focus, when off-screen,
+     when the tab is hidden, and by default for reduced-motion users). */
+  document.querySelectorAll("[data-carousel]").forEach((carousel) => {
+    const track = carousel.querySelector(".carousel__track");
+    const slides = [...track.children];
+    const playBtn = carousel.querySelector("[data-carousel-play]");
+    const INTERVAL = 5000;
+    let index = 0;
+    let timer = null;
+    let userPaused = reduceMotion;
+    let hovering = false;
+    let focused = false;
+    let visible = false;
+
+    const dots = slides.map((_, i) => {
+      const dot = document.createElement("button");
+      dot.type = "button";
+      dot.className = "carousel__dot";
+      dot.setAttribute("aria-label", `Show slide ${i + 1} of ${slides.length}`);
+      dot.addEventListener("click", () => goTo(i));
+      carousel.querySelector(".carousel__dots").append(dot);
+      return dot;
+    });
+
+    const setActive = (i) => {
+      index = i;
+      dots.forEach((d, j) => d.setAttribute("aria-current", String(j === i)));
+    };
+
+    let target = null; // slide a scripted scroll is heading to
+
+    const goTo = (i) => {
+      i = (i + slides.length) % slides.length;
+      target = i;
+      setActive(i);
+      track.scrollTo({ left: i * track.clientWidth, behavior: reduceMotion ? "auto" : "smooth" });
+      restart();
+    };
+
+    function restart() {
+      clearInterval(timer);
+      const canPlay = !userPaused && !hovering && !focused && visible && !document.hidden;
+      timer = canPlay ? setInterval(() => goTo(index + 1), INTERVAL) : null;
+    }
+
+    const setPaused = (paused) => {
+      userPaused = paused;
+      playBtn.classList.toggle("is-paused", paused);
+      playBtn.setAttribute("aria-label", paused ? "Play slideshow" : "Pause slideshow");
+      restart();
+    };
+
+    // Keep the dots in sync when the user swipes or scrolls the track directly.
+    // While a scripted scroll is travelling, wait until it arrives so the
+    // active index isn't dragged back mid-animation.
+    let ticking = false;
+    track.addEventListener("scroll", () => {
+      if (ticking) return;
+      ticking = true;
+      requestAnimationFrame(() => {
+        ticking = false;
+        const w = track.clientWidth;
+        const i = Math.round(track.scrollLeft / w);
+        const settled = Math.abs(track.scrollLeft - i * w) < 2;
+        if (target !== null) {
+          if (settled && i === target) target = null;
+          return;
+        }
+        if (settled && i !== index && slides[i]) setActive(i);
+      });
+    }, { passive: true });
+    track.addEventListener("pointerdown", () => { // a swipe takes over and resets the countdown
+      target = null;
+      restart();
+    });
+    track.addEventListener("wheel", () => (target = null), { passive: true }); // trackpad swipe
+
+    carousel.querySelector("[data-carousel-prev]").addEventListener("click", () => goTo(index - 1));
+    carousel.querySelector("[data-carousel-next]").addEventListener("click", () => goTo(index + 1));
+    playBtn.addEventListener("click", () => setPaused(!userPaused));
+
+    carousel.addEventListener("mouseenter", () => { hovering = true; restart(); });
+    carousel.addEventListener("mouseleave", () => { hovering = false; restart(); });
+    carousel.addEventListener("focusin", () => { focused = true; restart(); });
+    carousel.addEventListener("focusout", (e) => {
+      if (carousel.contains(e.relatedTarget)) return;
+      focused = false;
+      restart();
+    });
+    document.addEventListener("visibilitychange", restart);
+
+    // Only rotate while on screen; fetch every slide once the carousel is near,
+    // so off-screen slides don't flash in blank when they first slide into view.
+    new IntersectionObserver(([entry]) => {
+      visible = entry.isIntersecting;
+      if (visible) carousel.querySelectorAll("img[loading='lazy']").forEach((img) => (img.loading = "eager"));
+      restart();
+    }, { threshold: 0.35 }).observe(carousel);
+
+    setActive(0);
+    setPaused(userPaused);
+  });
+
   /* ---------- Footer year ---------- */
   const year = document.getElementById("year");
   if (year) year.textContent = new Date().getFullYear();

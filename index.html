@@ -184,10 +184,51 @@
 
           <!-- Project: Meod Farms -->
           <article class="project project--reverse reveal">
-            <!-- Replace with a screenshot, e.g. images/projects/meod-farms.png -->
-            <figure class="project__media">
-              <img src="images/projects/meod-farms.svg" alt="Meod Farms order-to-fulfilment web application (placeholder image)" width="800" height="500" loading="lazy" />
-            </figure>
+            <!-- Screenshot carousel: swipeable without JS; main.js adds arrows, dots and autoplay -->
+            <div class="project__media carousel" data-carousel role="region" aria-roledescription="carousel" aria-label="Meod Farms app screenshots">
+              <div class="carousel__track">
+                <div class="carousel__slide" role="group" aria-roledescription="slide" aria-label="1 of 4">
+                  <div class="carousel__frame">
+                    <img src="images/projects/meod-farms/meod-home.webp" alt="Meod Farms home page with a banner, this week's promotional bundle boxes and top subcategories" width="826" height="441" loading="lazy" decoding="async" />
+                  </div>
+                  <p class="carousel__caption">Home: weekly promotions &amp; subcategories</p>
+                </div>
+                <div class="carousel__slide" role="group" aria-roledescription="slide" aria-label="2 of 4">
+                  <div class="carousel__frame">
+                    <img src="images/projects/meod-farms/meod-products.webp" alt="Product listing page with a search bar, category filters, sorting options and a grid of vegetables" width="827" height="437" loading="lazy" decoding="async" />
+                  </div>
+                  <p class="carousel__caption">Catalogue: search, filter &amp; sort</p>
+                </div>
+                <div class="carousel__slide" role="group" aria-roledescription="slide" aria-label="3 of 4">
+                  <div class="carousel__frame">
+                    <img src="images/projects/meod-farms/meod-product-detail.webp" alt="Product detail page for Meod Jin Bao Cai with a description, quantity selector and related products" width="827" height="437" loading="lazy" decoding="async" />
+                  </div>
+                  <p class="carousel__caption">Product page: quantity &amp; recommendations</p>
+                </div>
+                <div class="carousel__slide" role="group" aria-roledescription="slide" aria-label="4 of 4">
+                  <div class="carousel__frame">
+                    <img src="images/projects/meod-farms/meod-checkout.webp" alt="Checkout page with a shipping information form beside the cart, which flags items with insufficient stock" width="827" height="432" loading="lazy" decoding="async" />
+                  </div>
+                  <p class="carousel__caption">Checkout: shipping form with live stock checks</p>
+                </div>
+              </div>
+
+              <div class="carousel__controls">
+                <div class="carousel__dots" role="group" aria-label="Choose slide"></div>
+                <div class="carousel__buttons">
+                  <button type="button" class="icon-btn carousel__btn" data-carousel-play aria-label="Pause slideshow">
+                    <svg class="icon-pause" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5v14M15 5v14"/></svg>
+                    <svg class="icon-play" viewBox="0 0 24 24" aria-hidden="true"><path d="m7 4 13 8-13 8z"/></svg>
+                  </button>
+                  <button type="button" class="icon-btn carousel__btn" data-carousel-prev aria-label="Previous slide">
+                    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg>
+                  </button>
+                  <button type="button" class="icon-btn carousel__btn" data-carousel-next aria-label="Next slide">
+                    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg>
+                  </button>
+                </div>
+              </div>
+            </div>
 
             <div class="project__body">
               <p class="project__label">Team project · Business automation</p>
