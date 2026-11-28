@@ -161,10 +161,50 @@
         <div class="projects__list">
           <!-- Project: Stock Screener -->
           <article class="project reveal">
-            <!-- Replace with a screenshot, e.g. images/projects/stock-screener.png -->
-            <figure class="project__media">
-              <img src="images/projects/stock-screener.svg" alt="Illustrated preview of the Stock Screener app: a rising price chart, an AI insights panel and a table of screened stocks. Real screenshot coming soon." width="800" height="500" loading="lazy" />
-            </figure>
+            <div class="project__media carousel" data-carousel role="region" aria-roledescription="carousel" aria-label="Stock Screener app screenshots">
+              <div class="carousel__track">
+                <div class="carousel__slide" role="group" aria-roledescription="slide" aria-label="1 of 4">
+                  <div class="carousel__frame">
+                    <img src="images/projects/stock-screener/stock-screener-login.png" alt="Stock Screener welcome-back login page with email and password fields and Google and Microsoft sign-in options" width="1382" height="766" loading="lazy" decoding="async" />
+                  </div>
+                  <p class="carousel__caption">Sign in: access saved screeners and watchlists</p>
+                </div>
+                <div class="carousel__slide" role="group" aria-roledescription="slide" aria-label="2 of 4">
+                  <div class="carousel__frame">
+                    <img src="images/projects/stock-screener/stock-screener-results.png" alt="Stock screener results table with market-cap and P/E filters, company names, valuations and dividend yields" width="1380" height="762" loading="lazy" decoding="async" />
+                  </div>
+                  <p class="carousel__caption">Screener: filter and review stock results</p>
+                </div>
+                <div class="carousel__slide" role="group" aria-roledescription="slide" aria-label="3 of 4">
+                  <div class="carousel__frame">
+                    <img src="images/projects/stock-screener/stock-screener-advanced-filters.png" alt="Advanced filter settings for market capitalization and P/E ratio, with range sliders and matching-stock counts" width="1380" height="752" loading="lazy" decoding="async" />
+                  </div>
+                  <p class="carousel__caption">Advanced filters: refine valuation criteria</p>
+                </div>
+                <div class="carousel__slide" role="group" aria-roledescription="slide" aria-label="4 of 4">
+                  <div class="carousel__frame">
+                    <img src="images/projects/stock-screener/stock-screener-dashboard.png" alt="Stock Screener dashboard ranking companies by exchange, ticker, market capitalization, P/E ratio and dividend" width="1355" height="767" loading="lazy" decoding="async" />
+                  </div>
+                  <p class="carousel__caption">Dashboard: compare ranked stock opportunities</p>
+                </div>
+              </div>
+
+              <div class="carousel__controls">
+                <div class="carousel__dots" role="group" aria-label="Choose slide"></div>
+                <div class="carousel__buttons">
+                  <button type="button" class="icon-btn carousel__btn" data-carousel-play aria-label="Pause slideshow">
+                    <svg class="icon-pause" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5v14M15 5v14"/></svg>
+                    <svg class="icon-play" viewBox="0 0 24 24" aria-hidden="true"><path d="m7 4 13 8-13 8z"/></svg>
+                  </button>
+                  <button type="button" class="icon-btn carousel__btn" data-carousel-prev aria-label="Previous slide">
+                    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg>
+                  </button>
+                  <button type="button" class="icon-btn carousel__btn" data-carousel-next aria-label="Next slide">
+                    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg>
+                  </button>
+                </div>
+              </div>
+            </div>
 
             <div class="project__body">
               <p class="project__label">Full-stack · AI integration</p>
