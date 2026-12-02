@@ -24,6 +24,14 @@ export const ArrowRightIcon = () => (
   <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 5l7 7-7 7" /></svg>
 );
 
+export const ArrowLeftIcon = () => (
+  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5M11 19l-7-7 7-7" /></svg>
+);
+
+export const CheckIcon = () => (
+  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6 9 17l-5-5" /></svg>
+);
+
 export const ArrowUpIcon = () => (
   <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7" /></svg>
 );
