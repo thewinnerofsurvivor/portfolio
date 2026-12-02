@@ -187,7 +187,7 @@ function ContactForm() {
 
   return (
     <form className="contact-form reveal" id="contact-form" noValidate onSubmit={handleSubmit}>
-      <h3 className="contact-form__title">Send a message</h3>
+      <h2 className="contact-form__title">Send a message</h2>
 
       <div className="form-row">
         {renderField(name)}

@@ -1,45 +1,26 @@
 import { useEffect, useRef, useState } from "react";
 import { useTheme } from "../hooks/useTheme.js";
+import { PAGES } from "../hooks/useRoute.js";
 import { MoonIcon, SunIcon } from "./Icons.jsx";
 
-const LINKS = [
-  { id: "home", label: "Home" },
-  { id: "projects", label: "Projects" },
-  { id: "skills", label: "Skills" },
-  { id: "contact", label: "Contact" },
-];
-
-export default function Nav() {
+export default function Nav({ route }) {
   const [theme, toggleTheme] = useTheme();
   const [menuOpen, setMenuOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
-  const [active, setActive] = useState("home");
   const navRef = useRef(null);
   const toggleRef = useRef(null);
 
-  // Solid header once the hero's top sentinel scrolls out of view.
+  // Solid header once the page's top sentinel scrolls out of view.
   useEffect(() => {
-    const sentinel = document.querySelector(".hero__scroll-sentinel");
+    const sentinel = document.querySelector(".scroll-sentinel");
     if (!sentinel) return;
     const observer = new IntersectionObserver(([entry]) => setScrolled(!entry.isIntersecting));
     observer.observe(sentinel);
     return () => observer.disconnect();
   }, []);
 
-  // Highlight the link for the section in the middle of the viewport.
-  useEffect(() => {
-    const spy = new IntersectionObserver(
-      (entries) => {
-        entries.forEach((entry) => entry.isIntersecting && setActive(entry.target.id));
-      },
-      { rootMargin: "-45% 0px -50% 0px" }
-    );
-    LINKS.forEach(({ id }) => {
-      const section = document.getElementById(id);
-      if (section) spy.observe(section);
-    });
-    return () => spy.disconnect();
-  }, []);
+  // Close the mobile menu whenever a new page loads (including Back/Forward).
+  useEffect(() => setMenuOpen(false), [route]);
 
   // While the mobile menu is open: close on Escape (returning focus to the
   // toggle so keyboard users aren't lost) or on a click outside the header.
@@ -80,11 +61,12 @@ export default function Nav() {
 
         <nav className={`nav__menu${menuOpen ? " is-open" : ""}`} id="nav-menu" aria-label="Primary">
           <ul className="nav__list">
-            {LINKS.map(({ id, label }) => (
+            {PAGES.map(({ id, label }) => (
               <li key={id}>
                 <a
                   href={`#${id}`}
-                  className={`nav__link${active === id ? " is-active" : ""}`}
+                  className={`nav__link${route === id ? " is-active" : ""}`}
+                  aria-current={route === id ? "page" : undefined}
                   onClick={() => setMenuOpen(false)}
                 >
                   {label}

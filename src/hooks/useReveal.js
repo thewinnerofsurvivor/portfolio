@@ -4,8 +4,9 @@ import { useEffect } from "react";
  * Fades `.reveal` elements in as they scroll into view, staggered within each
  * section. Once an element's reveal finishes, the `reveal` class is removed so
  * the element's own transitions (e.g. card hover effects) take over again.
+ * Pass the current route so newly loaded pages get picked up too.
  */
-export function useReveal() {
+export function useReveal(route) {
   useEffect(() => {
     const reveals = [...document.querySelectorAll(".reveal")];
     const cleanups = [];
@@ -43,5 +44,5 @@ export function useReveal() {
       revealer.disconnect();
       cleanups.forEach((fn) => fn());
     };
-  }, []);
+  }, [route]);
 }

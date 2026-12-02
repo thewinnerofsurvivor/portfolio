@@ -48,7 +48,6 @@ export default function Hero() {
 
   return (
     <section className="hero" id="home" aria-labelledby="home-title">
-      <span className="hero__scroll-sentinel" aria-hidden="true"></span>
       <div className="hero__bg" aria-hidden="true">
         <div className="hero__grid"></div>
         <div className="hero__glow hero__glow--1"></div>
@@ -121,11 +120,6 @@ export default function Hero() {
           </div>
         </div>
       </div>
-
-      <a href="#projects" className="hero__scroll" aria-label="Scroll to Projects section">
-        <span className="hero__scroll-mouse"></span>
-        <span className="hero__scroll-text">Scroll</span>
-      </a>
     </section>
   );
 }

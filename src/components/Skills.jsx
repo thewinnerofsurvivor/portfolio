@@ -22,7 +22,7 @@ export default function Skills() {
               <div className="skill-card__head">
                 <span className="skill-card__icon" aria-hidden="true">{skill.icon}</span>
                 <div>
-                  <h3 className="skill-card__title">{skill.title}</h3>
+                  <h2 className="skill-card__title">{skill.title}</h2>
                   <p className="skill-card__meta">{skill.meta}</p>
                 </div>
               </div>

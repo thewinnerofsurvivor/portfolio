@@ -1,4 +1,5 @@
-// Portfolio projects. Add a new object here to add a project to the page.
+// Featured projects, shown as case studies on the Projects page and as the
+// first cards in the Portfolio Gallery.
 
 export const projects = [
   {
@@ -13,6 +14,10 @@ export const projects = [
       <>Implemented <strong>AI-powered recommendations</strong> that analyse shortlisted companies using recent news, growth outlook and investment rationale.</>,
     ],
     tags: ["React", "Node.js", "Express", "MySQL", "AI / LLM"],
+    // Short version and tech stack for the Portfolio Gallery card.
+    summary:
+      "A stock screening platform that filters companies by market cap, P/E and dividend yield, then adds AI-generated context for the ones you shortlist.",
+    tech: ["React", "JavaScript", "Node.js", "Express", "MySQL", "AI / LLM"],
     carouselLabel: "Stock Screener app screenshots",
     slides: [
       {
@@ -57,6 +62,9 @@ export const projects = [
       <>Collaborated in a cross-functional team, resolving conflicts and integrating each member's components into one final solution.</>,
     ],
     tags: ["Python", "Jinja2", "HTML", "Payment APIs", "Teamwork"],
+    summary:
+      "A team-built order-to-fulfilment app for Meod Farms that tracks orders from checkout to delivery, with payment and inventory integrations.",
+    tech: ["Python", "Jinja2", "HTML", "REST APIs"],
     carouselLabel: "Meod Farms app screenshots",
     slides: [
       {
