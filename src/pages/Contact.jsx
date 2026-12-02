@@ -1,13 +1,16 @@
 import { useEffect, useRef, useState } from "react";
-import SectionHead from "./SectionHead.jsx";
-import ContactWizard from "./contact/ContactWizard.jsx";
-import { CopyIcon, LinkedInIcon, MailIcon, PhoneIcon } from "./Icons.jsx";
+import SectionHead from "../components/SectionHead.jsx";
+import ContactWizard from "../components/contact/ContactWizard.jsx";
+import { useDocumentTitle } from "../hooks/useDocumentTitle.js";
+import { CopyIcon, LinkedInIcon, MailIcon, PhoneIcon } from "../components/Icons.jsx";
 
 const EMAIL = "ooiyongwee@gmail.com";
 
 export default function Contact() {
+  useDocumentTitle("Contact | Ooi Yong Wee");
+
   return (
-    <section className="section contact" id="contact" aria-labelledby="contact-title">
+    <section className="section contact" aria-labelledby="contact-title">
       <div className="container contact__grid">
         <div className="contact__info">
           <SectionHead number="03" eyebrow="Contact" id="contact-title" title="Let's build something together">

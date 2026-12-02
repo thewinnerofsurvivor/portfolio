@@ -1,43 +1,36 @@
-import { prefersReducedMotion } from "../../hooks/useReducedMotion.js";
+import { Link } from "react-router";
 import Tags from "../Tags.jsx";
-import { ArrowDownIcon, ExternalLinkIcon } from "../Icons.jsx";
+import { ArrowRightIcon, ExternalLinkIcon } from "../Icons.jsx";
 
 /**
- * One project in the gallery: title, description and tech stack, plus an
- * optional category label and a link to the live assignment (`href`) or to a
- * case study further down the page (`caseStudyId`).
+ * One project in the gallery: title, summary and tech stack. The whole card
+ * opens the project's detail page (/projects/:id); coursework also gets a
+ * separate link to the live assignment.
  */
-export default function ProjectCard({ title, description, tech, category, href, caseStudyId }) {
-  const openCaseStudy = () => {
-    const target = document.getElementById(caseStudyId);
-    if (!target) return;
-    target.scrollIntoView({ behavior: prefersReducedMotion() ? "auto" : "smooth", block: "start" });
-    target.focus({ preventScroll: true });
-  };
-
+export default function ProjectCard({ id, title, summary, tech, category, href, featured }) {
   return (
-    <article className={`project-card${caseStudyId ? " project-card--featured" : ""}`}>
+    <article className={`project-card${featured ? " project-card--featured" : ""}`}>
       {category && <p className="project-card__category">{category}</p>}
-      <h3 className="project-card__title">{title}</h3>
-      <p className="project-card__desc">{description}</p>
+      <h3 className="project-card__title">
+        {/* Stretched over the card (see CSS) so the whole card is clickable. */}
+        <Link to={`/projects/${id}`} className="project-card__main-link">{title}</Link>
+      </h3>
+      <p className="project-card__desc">{summary}</p>
       <Tags items={tech} label={`${title} tech stack`} />
 
-      {(href || caseStudyId) && (
-        <div className="project-card__footer">
-          {href ? (
-            <a className="project-card__link" href={href} target="_blank" rel="noopener">
-              View assignment
-              <ExternalLinkIcon />
-              <span className="visually-hidden"> (opens in a new tab)</span>
-            </a>
-          ) : (
-            <button type="button" className="project-card__link" onClick={openCaseStudy}>
-              Read case study
-              <ArrowDownIcon />
-            </button>
-          )}
-        </div>
-      )}
+      <div className="project-card__footer">
+        <span className="project-card__more" aria-hidden="true">
+          View project
+          <ArrowRightIcon />
+        </span>
+        {href && (
+          <a className="project-card__link" href={href} target="_blank" rel="noopener">
+            Live demo
+            <ExternalLinkIcon />
+            <span className="visually-hidden"> of {title} (opens in a new tab)</span>
+          </a>
+        )}
+      </div>
     </article>
   );
 }

@@ -105,7 +105,7 @@ export default function ContactWizard({ email }) {
       return;
     }
 
-    if (import.meta.env.DEV) console.log("Contact form submitted:", form);
+    console.log("Contact form submitted:", form);
     window.location.href = buildMailto(email, form);
     setSent(true);
   };

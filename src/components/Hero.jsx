@@ -1,4 +1,5 @@
 import { useEffect, useState } from "react";
+import { Link } from "react-router";
 import { prefersReducedMotion } from "../hooks/useReducedMotion.js";
 import { ArrowRightIcon, GitHubIcon, LinkedInIcon, MailIcon } from "./Icons.jsx";
 
@@ -43,7 +44,8 @@ function useTypedText(phrases) {
   return text;
 }
 
-export default function Hero() {
+/** `stats` is an array of { value, label } shown as callouts under the intro. */
+export default function Hero({ stats = [] }) {
   const typed = useTypedText(PHRASES);
 
   return (
@@ -84,16 +86,27 @@ export default function Hero() {
           </div>
 
           <div className="hero__cta reveal">
-            <a href="#projects" className="btn btn--primary">
+            <Link to="/projects" className="btn btn--primary">
               View my work
               <ArrowRightIcon />
-            </a>
-            <a href="#contact" className="btn btn--ghost">Get in touch</a>
+            </Link>
+            <Link to="/contact" className="btn btn--ghost">Get in touch</Link>
           </div>
+
+          {stats.length > 0 && (
+            <dl className="hero__stats reveal">
+              {stats.map(({ value, label }) => (
+                <div className="hero__stat" key={label}>
+                  <dt>{label}</dt>
+                  <dd>{value}</dd>
+                </div>
+              ))}
+            </dl>
+          )}
 
           <ul className="hero__socials reveal" aria-label="Social links">
             <li>
-              <a href="https://github.com/" target="_blank" rel="noopener" aria-label="GitHub">
+              <a href="https://github.com/thewinnerofsurvivor" target="_blank" rel="noopener" aria-label="GitHub">
                 <GitHubIcon />
               </a>
             </li>
@@ -103,9 +116,9 @@ export default function Hero() {
               </a>
             </li>
             <li>
-              <a href="#contact" aria-label="Email">
+              <Link to="/contact" aria-label="Email">
                 <MailIcon />
-              </a>
+              </Link>
             </li>
           </ul>
         </div>

@@ -8,8 +8,8 @@ export default function ProjectList({ projects }) {
 
   return (
     <ul className="project-list">
-      {projects.map(({ id, ...project }) => (
-        <li key={id}>
+      {projects.map((project) => (
+        <li key={project.id}>
           <ProjectCard {...project} />
         </li>
       ))}

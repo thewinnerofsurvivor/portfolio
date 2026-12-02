@@ -14,7 +14,8 @@
     "node": ">=20"
   },
   "dependencies": {
-    "express": "^5.1.0"
+    "express": "^5.1.0",
+    "react-router": "^7.18.7"
   },
   "devDependencies": {
     "@vitejs/plugin-react": "^5.0.0",

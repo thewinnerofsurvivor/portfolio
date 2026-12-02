@@ -1,9 +1,17 @@
 import { useEffect, useRef, useState } from "react";
+import { Link, NavLink, useLocation } from "react-router";
 import { useTheme } from "../hooks/useTheme.js";
-import { PAGES } from "../hooks/useRoute.js";
 import { MoonIcon, SunIcon } from "./Icons.jsx";
 
-export default function Nav({ route }) {
+export const NAV_LINKS = [
+  { to: "/", label: "Home" },
+  { to: "/about", label: "About" },
+  { to: "/projects", label: "Projects" },
+  { to: "/contact", label: "Contact" },
+];
+
+export default function Nav() {
+  const { pathname } = useLocation();
   const [theme, toggleTheme] = useTheme();
   const [menuOpen, setMenuOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
@@ -20,7 +28,7 @@ export default function Nav({ route }) {
   }, []);
 
   // Close the mobile menu whenever a new page loads (including Back/Forward).
-  useEffect(() => setMenuOpen(false), [route]);
+  useEffect(() => setMenuOpen(false), [pathname]);
 
   // While the mobile menu is open: close on Escape (returning focus to the
   // toggle so keyboard users aren't lost) or on a click outside the header.
@@ -55,22 +63,24 @@ export default function Nav({ route }) {
   return (
     <header className={navClass} id="nav" ref={navRef}>
       <div className="container nav__inner">
-        <a href="#home" className="nav__logo" aria-label="Ooi Yong Wee — home">
+        <Link to="/" className="nav__logo" aria-label="Ooi Yong Wee — home">
           <span className="nav__logo-mark">OYW</span>
-        </a>
+        </Link>
 
         <nav className={`nav__menu${menuOpen ? " is-open" : ""}`} id="nav-menu" aria-label="Primary">
           <ul className="nav__list">
-            {PAGES.map(({ id, label }) => (
-              <li key={id}>
-                <a
-                  href={`#${id}`}
-                  className={`nav__link${route === id ? " is-active" : ""}`}
-                  aria-current={route === id ? "page" : undefined}
+            {NAV_LINKS.map(({ to, label }) => (
+              <li key={to}>
+                {/* NavLink knows when its page is showing: it sets aria-current="page"
+                    and passes isActive here. `end` keeps Home from matching every URL. */}
+                <NavLink
+                  to={to}
+                  end={to === "/"}
+                  className={({ isActive }) => `nav__link${isActive ? " is-active" : ""}`}
                   onClick={() => setMenuOpen(false)}
                 >
                   {label}
-                </a>
+                </NavLink>
               </li>
             ))}
           </ul>

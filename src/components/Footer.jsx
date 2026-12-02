@@ -1,5 +1,6 @@
+import { Link } from "react-router";
 import { prefersReducedMotion } from "../hooks/useReducedMotion.js";
-import { PAGES } from "../hooks/useRoute.js";
+import { NAV_LINKS } from "./Nav.jsx";
 import { ArrowUpIcon } from "./Icons.jsx";
 
 export default function Footer() {
@@ -14,8 +15,8 @@ export default function Footer() {
         <p className="footer__copy">&copy; <span id="year">{new Date().getFullYear()}</span> Ooi Yong Wee. All rights reserved.</p>
         <nav aria-label="Footer">
           <ul className="footer__links">
-            {PAGES.map(({ id, label }) => (
-              <li key={id}><a href={`#${id}`}>{label}</a></li>
+            {NAV_LINKS.map(({ to, label }) => (
+              <li key={to}><Link to={to}>{label}</Link></li>
             ))}
           </ul>
         </nav>

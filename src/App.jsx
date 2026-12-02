@@ -1,47 +1,26 @@
-import { useEffect, useRef } from "react";
-import Nav from "./components/Nav.jsx";
-import Hero from "./components/Hero.jsx";
-import Projects from "./components/Projects.jsx";
-import Skills from "./components/Skills.jsx";
-import Contact from "./components/Contact.jsx";
-import Footer from "./components/Footer.jsx";
-import { useReveal } from "./hooks/useReveal.js";
-import { PAGES, useRoute } from "./hooks/useRoute.js";
-
-const VIEWS = { home: Hero, projects: Projects, skills: Skills, contact: Contact };
+import { Navigate, Route, Routes } from "react-router";
+import Layout from "./Layout.jsx";
+import Home from "./pages/Home.jsx";
+import About from "./pages/About.jsx";
+import Projects from "./pages/Projects.jsx";
+import ProjectDetail from "./pages/ProjectDetail.jsx";
+import Contact from "./pages/Contact.jsx";
+import NotFound from "./pages/NotFound.jsx";
 
 export default function App() {
-  const route = useRoute();
-  const mainRef = useRef(null);
-  const firstRender = useRef(true);
-  useReveal(route);
-
-  // Each nav link loads its own page. On every page change after the first:
-  // start at the top, update the tab title, and move focus to the new content
-  // so keyboard and screen-reader users land on it rather than on the old link.
-  useEffect(() => {
-    document.title = PAGES.find((page) => page.id === route).title;
-    if (firstRender.current) {
-      firstRender.current = false;
-      return;
-    }
-    window.scrollTo({ top: 0, behavior: "instant" });
-    mainRef.current?.focus({ preventScroll: true });
-  }, [route]);
-
-  const View = VIEWS[route];
-
   return (
-    <>
-      {/* Lets the nav turn solid once the page scrolls past its top */}
-      <span className="scroll-sentinel" aria-hidden="true"></span>
-      <Nav route={route} />
-      <main id="main" ref={mainRef} tabIndex={-1}>
-        <div className="page" key={route}>
-          <View />
-        </div>
-      </main>
-      <Footer />
-    </>
+    <Routes>
+      {/* Every page shares the Layout: nav + footer around an <Outlet /> */}
+      <Route path="/" element={<Layout />}>
+        <Route index element={<Home />} />
+        <Route path="about" element={<About />} />
+        <Route path="projects" element={<Projects />} />
+        <Route path="projects/:id" element={<ProjectDetail />} />
+        <Route path="contact" element={<Contact />} />
+        {/* Skills used to be its own page; it is now part of About. */}
+        <Route path="skills" element={<Navigate to="/about" replace />} />
+        <Route path="*" element={<NotFound />} />
+      </Route>
+    </Routes>
   );
 }
