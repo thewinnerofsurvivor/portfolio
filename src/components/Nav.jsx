@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from "react";
 import { Link, NavLink, useLocation } from "react-router";
 import { useTheme } from "../hooks/useTheme.js";
-import { MoonIcon, SunIcon } from "./Icons.jsx";
+import { HomeIcon, MoonIcon, SunIcon } from "./Icons.jsx";
 
 export const NAV_LINKS = [
   { to: "/", label: "Home" },
@@ -63,8 +63,8 @@ export default function Nav() {
   return (
     <header className={navClass} id="nav" ref={navRef}>
       <div className="container nav__inner">
-        <Link to="/" className="nav__logo" aria-label="Ooi Yong Wee — home">
-          <span className="nav__logo-mark">OYW</span>
+        <Link to="/" className="icon-btn nav__logo" aria-label="Home">
+          <HomeIcon />
         </Link>
 
         <nav className={`nav__menu${menuOpen ? " is-open" : ""}`} id="nav-menu" aria-label="Primary">
